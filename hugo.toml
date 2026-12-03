@@ -29,12 +29,12 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
   label = "Read the source on GitHub"
 [[params.cta]]
   kind  = "link"
-  href  = "https://github.com/go-blas/blas/blob/v0.3.0/docs/design.md"
+  href  = "https://github.com/go-blas/blas/blob/v0.7.0/docs/design.md"
   label = "Read the design"
 
 [[params.repos]]
   name  = "blas"
-  kind  = "library · v0.3.0"
+  kind  = "library · v0.7.0"
   href  = "https://github.com/go-blas/blas"
   blurb = "The library. Real-type BLAS with the Fortran reference signatures, column-major: <code>Dgemm</code>/<code>Sgemm</code>, <code>Dgemv</code>/<code>Sgemv</code> and level 1, each returning an <code>error</code>; v0.2.0 added <code>HasSgemmKernel</code> and <code>DgemmStrided</code>/<code>SgemmStrided</code> (v0.2.1 scales C a contiguous run at a time in the strided GEMM), v0.3.0 the rest of level 3 (<code>Dtrsm</code>, <code>Dtrmm</code>, <code>Dsyrk</code>, <code>Dsyr2k</code>, <code>Dsymm</code> and the <code>s</code> twins).<code>Dgemm</code> and <code>Sgemm</code> run on a packed, cache-blocked, multicore SIMD kernel; package <code>netlib</code> has the same routines as plain-Go ports of reference BLAS 3.12."
 
