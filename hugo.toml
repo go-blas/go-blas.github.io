@@ -70,6 +70,9 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
   name = "SIMD GEMM"
   what = "A packed, cache-blocked, multicore kernel: AVX2/FMA, NEON, VSX, LASX, RVV and the z vector facility, go-asmgen micro-kernels per architecture."
 [[params.families]]
+  name = "Ozaki scheme II"
+  what = "`ozaki` (v0.7.0): a reference port that emulates a float64 GEMM with exact integer GEMMs; accelerator backends to come. A float accumulator on an M4 Max GPU is exact when `K*max|a|*max|b| <= 2^24`. [Design](https://github.com/go-blas/blas/blob/v0.7.0/docs/design.md)."
+[[params.families]]
   name = "netlib, the exact option"
   what = "`github.com/go-blas/blas/netlib`: plain-Go ports of reference BLAS 3.12 in the reference's loop order and without fused multiply-add, so the results are the same on every architecture. The equality oracle of the tests; not fast."
 
