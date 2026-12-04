@@ -29,12 +29,12 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
   label = "Read the source on GitHub"
 [[params.cta]]
   kind  = "link"
-  href  = "https://github.com/go-blas/blas/blob/v0.7.0/docs/design.md"
+  href  = "https://github.com/go-blas/blas/blob/v0.8.0/docs/design.md"
   label = "Read the design"
 
 [[params.repos]]
   name  = "blas"
-  kind  = "library · v0.7.0"
+  kind  = "library · v0.8.0"
   href  = "https://github.com/go-blas/blas"
   blurb = "The library. Real-type BLAS with the Fortran reference signatures, column-major: <code>Dgemm</code>/<code>Sgemm</code>, <code>Dgemv</code>/<code>Sgemv</code> and level 1, each returning an <code>error</code>; v0.2.0 added <code>HasSgemmKernel</code> and <code>DgemmStrided</code>/<code>SgemmStrided</code> (v0.2.1 scales C a contiguous run at a time in the strided GEMM), v0.3.0 the rest of level 3 (<code>Dtrsm</code>, <code>Dtrmm</code>, <code>Dsyrk</code>, <code>Dsyr2k</code>, <code>Dsymm</code> and the <code>s</code> twins).<code>Dgemm</code> and <code>Sgemm</code> run on a packed, cache-blocked, multicore SIMD kernel; package <code>netlib</code> has the same routines as plain-Go ports of reference BLAS 3.12."
 
@@ -74,10 +74,10 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
   what = "`lapack` (v0.4.0 to v0.6.0): LU, Cholesky, QR and the symmetric eigensolver `syev`, `s` and `d`, each with a stated error bound; `geqrf` at n = 1024 runs at 14.35 Gflop/s against 2.20 for the netlib port. [Design](https://github.com/go-blas/blas/blob/v0.7.0/docs/design.md)."
 [[params.families]]
   name = "Ozaki scheme II"
-  what = "`ozaki` (v0.7.0): a reference port that emulates a float64 GEMM with exact integer GEMMs; further accelerator backends to come. A float accumulator on an M4 Max GPU is exact when `K*max|a|*max|b| <= 2^24` ([go-macos/metal#24](https://github.com/go-macos/metal/issues/24)). [Design](https://github.com/go-blas/blas/blob/v0.7.0/docs/design.md)."
+  what = "`ozaki` (v0.8.0): emulates a float64 GEMM with exact integer GEMMs; v0.8.0 adds a fixed-width Garner reconstruction, bit-identical to the `math/big` path and with a constant number of allocations, and an optional `BatchBackend`. A float accumulator on an M4 Max GPU is exact when `K*max|a|*max|b| <= 2^24` ([go-macos/metal#24](https://github.com/go-macos/metal/issues/24)). [Design](https://github.com/go-blas/blas/blob/v0.8.0/docs/design.md)."
 [[params.families]]
   name = "Ozaki on a Metal GPU"
-  what = "`ozakimetal` (its own module, v0.1.0): a Metal backend for `ozaki`: the K loop is cut in chunks of 1024 terms so a float accumulator never exceeds 2^24, and `Open` refuses a device that fails a startup exactness probe. Verified on an M4 Max only; no speed is measured yet. [README](https://github.com/go-blas/ozakimetal/blob/v0.1.0/README.md)."
+  what = "`ozakimetal` (its own module, v0.2.0): a Metal backend for `ozaki`: the K loop is cut in chunks of 1024 terms so a float accumulator never exceeds 2^24, and `Open` refuses a device that fails a startup exactness probe or whose SIMD width is not 32. Verified on an M4 Max only, where at n = 4096 it is 46 to 64 times slower than Accelerate `cblas_dgemm` (full machine), the host phase dominating. [Results](https://github.com/go-blas/ozakimetal/blob/v0.2.0/README.md#results), [go-blas/ozakimetal#4](https://github.com/go-blas/ozakimetal/issues/4)."
 [[params.families]]
   name = "netlib, the exact option"
   what = "`github.com/go-blas/blas/netlib`: plain-Go ports of reference BLAS 3.12 in the reference's loop order and without fused multiply-add, so the results are the same on every architecture. The equality oracle of the tests; not fast."
