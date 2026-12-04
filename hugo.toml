@@ -77,7 +77,7 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
   what = "`ozaki` (v0.7.0): a reference port that emulates a float64 GEMM with exact integer GEMMs; further accelerator backends to come. A float accumulator on an M4 Max GPU is exact when `K*max|a|*max|b| <= 2^24` ([go-macos/metal#24](https://github.com/go-macos/metal/issues/24)). [Design](https://github.com/go-blas/blas/blob/v0.7.0/docs/design.md)."
 [[params.families]]
   name = "Ozaki on a Metal GPU"
-  what = "`ozakimetal` (its own module, v0.1.0): a Metal backend for `ozaki`, exact by construction: the K loop is cut in chunks of 1024 terms so a float accumulator never exceeds 2^24. Verified on an M4 Max only; no speed is measured yet. [README](https://github.com/go-blas/ozakimetal/blob/v0.1.0/README.md)."
+  what = "`ozakimetal` (its own module, v0.1.0): a Metal backend for `ozaki`: the K loop is cut in chunks of 1024 terms so a float accumulator never exceeds 2^24, and `Open` refuses a device that fails a startup exactness probe. Verified on an M4 Max only; no speed is measured yet. [README](https://github.com/go-blas/ozakimetal/blob/v0.1.0/README.md)."
 [[params.families]]
   name = "netlib, the exact option"
   what = "`github.com/go-blas/blas/netlib`: plain-Go ports of reference BLAS 3.12 in the reference's loop order and without fused multiply-add, so the results are the same on every architecture. The equality oracle of the tests; not fast."
