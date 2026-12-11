@@ -34,7 +34,7 @@ err := blas.Dgemm(blas.NoTrans, blas.NoTrans, m, n, k, 1, a, lda, b, ldb, 0, c, 
   </div></div>
 
   <div class="strip"><div class="wrap">
-    <span class="lead-line">{{ len .Site.Params.repos }} repository — <b>the first library of the organization</b>, released as v0.1.0, now at v0.9.1</span>
+    <span class="lead-line">{{ len .Site.Params.repos }} repository — <b>the first library of the organization</b>, released as v0.1.0, now at v0.10.0</span>
     <div class="mods">{{ range .Site.Params.repos }}<a href="{{ .href }}">{{ .name }}</a>{{ end }}</div>
   </div></div>
 
@@ -53,7 +53,7 @@ err := blas.Dgemm(blas.NoTrans, blas.NoTrans, m, n, k, 1, a, lda, b, ldb, 0, c, 
   </div></section>
 
   <section id="api" style="padding-top:10px"><div class="wrap">
-    <span class="eyebrow">What go-blas offers (blas v0.9.1, ozakimetal v0.3.1)</span>
+    <span class="eyebrow">What go-blas offers (blas v0.10.0, ozakimetal v0.3.1)</span>
     <h2>{{ len .Site.Params.families }} things, <i>the reference's names</i>.</h2>
     <div class="grid">
       {{ range .Site.Params.families }}
@@ -70,14 +70,14 @@ err := blas.Dgemm(blas.NoTrans, blas.NoTrans, m, n, k, 1, a, lda, b, ldb, 0, c, 
 
   <section id="next" style="padding-top:10px"><div class="wrap">
     <span class="eyebrow">Next</span>
-    <h2>Released in <i>v0.3.0</i> to <i>v0.6.0</i>, and what is planned after <i>v0.9.1</i>.</h2>
+    <h2>Released in <i>v0.3.0</i> to <i>v0.10.0</i>, and what is planned after <i>v0.10.0</i>.</h2>
     <p class="lead" style="max-width:none">The first two cards are released; the complex types are planned, not built. The plan was agreed on <a href="https://github.com/go-embedded-ruby/ruby/issues/918"><u>go-embedded-ruby/ruby#918</u></a>.</p>
     <div class="grid">
       <div class="card"><h3>Level 3 beyond the product: released</h3><p><code>trsm</code>, <code>trmm</code>, <code>syrk</code>, <code>syr2k</code> and <code>symm</code> for <code>s</code> and <code>d</code> are in v0.3.0 (<a href="https://github.com/go-blas/blas/pull/4"><u>go-blas/blas#4</u></a>), blocked on the packed GEMM. They are what julia needed first, <code>trsm</code> and <code>syrk</code>, for <code>\</code> and as the building blocks of the <code>getrf</code> and <code>potrf</code> that come next.</p></div>
-      <div class="card"><h3>LAPACK: LU, Cholesky, QR and syev, released</h3><p>LU and Cholesky in v0.4.0, QR in v0.5.0, the symmetric eigensolver <code>syev</code> in v0.6.0, <code>s</code> and <code>d</code>, each with a stated error bound. <code>geqrf</code> at n = 1024: 14.35 Gflop/s against 2.20 for the netlib port; <code>syev</code> is still 1.4 to 5.6&times; slower than NumPy, an open defect. <a href="https://github.com/go-blas/blas/blob/v0.7.0/docs/design.md"><u>Design and measurements</u></a>.</p></div>
+      <div class="card"><h3>LAPACK: LU, Cholesky, QR and the symmetric eigensolvers, released</h3><p>LU and Cholesky in v0.4.0, QR in v0.5.0, the symmetric eigensolver <code>syev</code> in v0.6.0, <code>syevd</code> (divide and conquer) in v0.7.0 and <code>syevr</code> (MRRR, falling back to <code>stebz</code> + <code>stein</code> when <code>stemr</code> fails) in v0.10.0, <code>s</code> and <code>d</code>, each with a stated error bound. <code>geqrf</code> at n = 1024: 14.35 Gflop/s against 2.20 for the netlib port; <code>syev</code> is still 1.4 to 5.6&times; slower than NumPy, an open defect; <code>syevd</code> and <code>syevr</code> have not been measured against NumPy yet. <a href="https://github.com/go-blas/blas/blob/v0.10.0/docs/design.md"><u>Design and measurements</u></a>.</p></div>
       <div class="card"><h3>Complex types</h3><p>The <code>c</code> and <code>z</code> routines (<code>Cgemm</code>, <code>Zgemm</code>, <code>Zgemv</code>, <code>Zdotc</code>/<code>Zdotu</code>) on <code>complex64</code> and <code>complex128</code> slices, added without breaking the real API.</p></div>
     </div>
-    <p class="lead" style="max-width:none;margin-top:22px">The design was agreed on <a href="https://github.com/go-embedded-ruby/ruby/issues/918"><u>go-embedded-ruby/ruby#918</u></a> and is recorded in <a href="https://github.com/go-blas/blas/blob/v0.9.1/docs/design.md"><u>docs/design.md</u></a>. Julia binds it through libblastrampoline (<a href="https://github.com/go-embedded-julia/julia/issues/67"><u>go-embedded-julia/julia#67</u></a>), and go-ndarray will consume it in a later pull request.</p>
+    <p class="lead" style="max-width:none;margin-top:22px">The design was agreed on <a href="https://github.com/go-embedded-ruby/ruby/issues/918"><u>go-embedded-ruby/ruby#918</u></a> and is recorded in <a href="https://github.com/go-blas/blas/blob/v0.10.0/docs/design.md"><u>docs/design.md</u></a>. Julia binds it through libblastrampoline (<a href="https://github.com/go-embedded-julia/julia/issues/67"><u>go-embedded-julia/julia#67</u></a>), and go-ndarray will consume it in a later pull request.</p>
   </div></section>
 
   <section id="repos" style="padding-top:20px"><div class="wrap">
@@ -96,7 +96,7 @@ err := blas.Dgemm(blas.NoTrans, blas.NoTrans, m, n, k, 1, a, lda, b, ldb, 0, c, 
   <section id="eco" style="padding-top:6px"><div class="wrap">
     <div class="band">
       <h2>The BLAS that Fortran callers expect, written in Go.</h2>
-      <p>Reference signatures, column-major, a SIMD GEMM on six architectures, and an error bound you can read in the tests. LU and Cholesky are released in v0.4.0, QR in v0.5.0, the symmetric eigensolver in v0.6.0, the Ozaki scheme II reference in v0.7.0; complex types and the rest of LAPACK are next; speed against OpenBLAS is not measured yet.</p>
+      <p>Reference signatures, column-major, a SIMD GEMM on six architectures, and an error bound you can read in the tests. LU and Cholesky are released in v0.4.0, QR in v0.5.0, the symmetric eigensolver in v0.6.0, its divide and conquer and MRRR variants (<code>syevd</code>, <code>syevr</code>) in v0.7.0 and v0.10.0, the Ozaki scheme II reference in v0.7.0; complex types and the rest of LAPACK are next; speed against OpenBLAS is not measured yet.</p>
       <a class="btn btn-ghost" href="https://github.com/go-blas/blas">{{ partial "icons/github.html" . }}Read the source on GitHub →</a>
     </div>
   </div></section>
