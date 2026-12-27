@@ -19,7 +19,7 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
     path = "github.com/go-fleettools/landingkit"
 
 [params]
-  description = "go-blas is a pure-Go BLAS with the Fortran reference signatures, column-major: real (float32/float64) level 1, gemv and level 3 (gemm with a general-stride form, trsm, trmm, syrk, syr2k, symm), a SIMD GEMM on six architectures, LAPACK LU, Cholesky, QR and symmetric eigensolvers, an error bound stated per routine and checked against a 256-bit oracle (Syevr: in float64, against Dsyev), and a netlib-exact option. Argument errors are returned, never panics."
+  description = "go-blas is a pure-Go BLAS with the Fortran reference signatures, column-major: real (float32/float64) level 1, gemv and level 3 (gemm with a general-stride form, trsm, trmm, syrk, syr2k, symm), a SIMD GEMM on six architectures, LAPACK LU, Cholesky, QR, bidiagonal reduction and symmetric eigensolvers, an error bound stated per routine and checked against a 256-bit oracle, and a netlib-exact option. Argument errors are returned, never panics."
 
 # The hero's buttons: rendered by the kit's cta.html, in the kit's order.
 # There is no documentation site yet, so the source is the primary reading.
@@ -29,14 +29,14 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
   label = "Read the source on GitHub"
 [[params.cta]]
   kind  = "link"
-  href  = "https://github.com/go-blas/blas/blob/v0.10.0/docs/design.md"
+  href  = "https://github.com/go-blas/blas/blob/v0.11.0/docs/design.md"
   label = "Read the design"
 
 [[params.repos]]
   name  = "blas"
-  kind  = "library · v0.10.0"
+  kind  = "library · v0.11.0"
   href  = "https://github.com/go-blas/blas"
-  blurb = "The library. Real-type BLAS with the Fortran reference signatures, column-major: <code>Dgemm</code>/<code>Sgemm</code>, <code>Dgemv</code>/<code>Sgemv</code> and level 1, each returning an <code>error</code>; v0.2.0 added <code>HasSgemmKernel</code> and <code>DgemmStrided</code>/<code>SgemmStrided</code> (v0.2.1 scales C a contiguous run at a time in the strided GEMM), v0.3.0 the rest of level 3 (<code>Dtrsm</code>, <code>Dtrmm</code>, <code>Dsyrk</code>, <code>Dsyr2k</code>, <code>Dsymm</code> and the <code>s</code> twins). Package <code>lapack</code> added LU and Cholesky (v0.4.0), QR (v0.5.0) and the symmetric eigensolvers <code>Dsyev</code> (v0.6.0), <code>Dsyevd</code> (v0.7.0) and <code>Dsyevr</code> (v0.10.0), with their <code>s</code> twins. <code>Dgemm</code> and <code>Sgemm</code> run on a packed, cache-blocked, multicore SIMD kernel; package <code>netlib</code> has the same routines as plain-Go ports of reference BLAS 3.12."
+  blurb = "The library. Real-type BLAS with the Fortran reference signatures, column-major: <code>Dgemm</code>/<code>Sgemm</code>, <code>Dgemv</code>/<code>Sgemv</code> and level 1, each returning an <code>error</code>; v0.2.0 added <code>HasSgemmKernel</code> and <code>DgemmStrided</code>/<code>SgemmStrided</code> (v0.2.1 scales C a contiguous run at a time in the strided GEMM), v0.3.0 the rest of level 3 (<code>Dtrsm</code>, <code>Dtrmm</code>, <code>Dsyrk</code>, <code>Dsyr2k</code>, <code>Dsymm</code> and the <code>s</code> twins). Package <code>lapack</code> added LU and Cholesky (v0.4.0), QR (v0.5.0) and the symmetric eigensolvers <code>Dsyev</code> (v0.6.0), <code>Dsyevd</code> (v0.7.0) and <code>Dsyevr</code> (v0.10.0), and the bidiagonal reduction <code>Dgebrd</code> (v0.11.0), with their <code>s</code> twins. v0.11.0 also scales a very small or very large matrix in <code>Dsyevr</code>. <code>Dgemm</code> and <code>Sgemm</code> run on a packed, cache-blocked, multicore SIMD kernel; package <code>netlib</code> has the same routines as plain-Go ports of reference BLAS 3.12."
 
 # No [params.brand]: there is no go-blas/brand repository and no logo yet, so
 # the page uses the kit's neutral defaults. The brand block is READ from a
@@ -65,13 +65,13 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
   what = "Each routine returns nil or a `*blas.ArgError{Routine, Param}` carrying xerbla's parameter number. Every slice is checked against the length the call needs, with overflow-safe arithmetic that also holds on 32-bit targets."
 [[params.families]]
   name = "A stated error bound"
-  what = "Each routine states its bound, elementwise or normwise, asserted in the tests against a `math/big` oracle of 256 bits; `syevr` is the exception, tested in float64 against `Dsyev`. Inside the bound, FMA, packing, blocking and reordered sums are all used; bit identity with netlib is not promised."
+  what = "Each routine states its bound, elementwise or normwise, asserted in the tests against a `math/big` oracle of 256 bits (`syevr` too, since v0.11.0). Inside the bound, FMA, packing, blocking and reordered sums are all used; bit identity with netlib is not promised."
 [[params.families]]
   name = "SIMD GEMM"
   what = "A packed, cache-blocked, multicore kernel: AVX2/FMA, NEON, VSX, LASX, RVV and the z vector facility, go-asmgen micro-kernels per architecture."
 [[params.families]]
   name = "LAPACK"
-  what = "`lapack` (v0.4.0 to v0.10.0): LU, Cholesky, QR and the symmetric eigensolvers `syev`, `syevd` (divide and conquer, v0.7.0) and `syevr` (MRRR, with the reference's `stebz` + `stein` fallback when `stemr` fails, v0.10.0), `s` and `d`, each with a stated error bound; `geqrf` at n = 1024 runs at 14.35 Gflop/s against 2.20 for the netlib port. `syevd` and `syevr` have not been measured against NumPy yet. [Design](https://github.com/go-blas/blas/blob/v0.10.0/docs/design.md)."
+  what = "`lapack` (v0.4.0 to v0.11.0): LU, Cholesky, QR, the bidiagonal reduction `gebrd` (v0.11.0) and the symmetric eigensolvers `syev`, `syevd` (divide and conquer, v0.7.0) and `syevr` (MRRR, with the reference's `stebz` + `stein` fallback when `stemr` fails, v0.10.0), `s` and `d`, each with a stated error bound; `geqrf` at n = 1024 runs at 14.35 Gflop/s against 2.20 for the netlib port. `syevd` and `syevr` have not been measured against NumPy yet, and `gebrd` not against a reference. [Design](https://github.com/go-blas/blas/blob/v0.11.0/docs/design.md)."
 [[params.families]]
   name = "Ozaki scheme II"
   what = "`ozaki` (v0.9.1): emulates a float64 GEMM with exact integer GEMMs; the host phases run on all cores (`Options.Workers`: 0 = GOMAXPROCS, 1 = serial), bit-identical to serial (v0.9.0). Fixed-width Garner reconstruction and an optional `BatchBackend` since v0.8.0. A float accumulator on an M4 Max GPU is exact when `K*max|a|*max|b| <= 2^24` ([go-macos/metal#24](https://github.com/go-macos/metal/issues/24)). [Design](https://github.com/go-blas/blas/blob/v0.9.1/docs/design.md)."
