@@ -29,14 +29,14 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
   label = "Read the source on GitHub"
 [[params.cta]]
   kind  = "link"
-  href  = "https://github.com/go-blas/blas/blob/v0.11.0/docs/design.md"
+  href  = "https://github.com/go-blas/blas/blob/v0.11.2/docs/design.md"
   label = "Read the design"
 
 [[params.repos]]
   name  = "blas"
-  kind  = "library · v0.11.0"
+  kind  = "library · v0.11.2"
   href  = "https://github.com/go-blas/blas"
-  blurb = "The library. Real-type BLAS with the Fortran reference signatures, column-major: <code>Dgemm</code>/<code>Sgemm</code>, <code>Dgemv</code>/<code>Sgemv</code> and level 1, each returning an <code>error</code>; v0.2.0 added <code>HasSgemmKernel</code> and <code>DgemmStrided</code>/<code>SgemmStrided</code> (v0.2.1 scales C a contiguous run at a time in the strided GEMM), v0.3.0 the rest of level 3 (<code>Dtrsm</code>, <code>Dtrmm</code>, <code>Dsyrk</code>, <code>Dsyr2k</code>, <code>Dsymm</code> and the <code>s</code> twins). Package <code>lapack</code> added LU and Cholesky (v0.4.0), QR (v0.5.0) and the symmetric eigensolvers <code>Dsyev</code> (v0.6.0), <code>Dsyevd</code> (v0.7.0) and <code>Dsyevr</code> (v0.10.0), and the bidiagonal reduction <code>Dgebrd</code> (v0.11.0), with their <code>s</code> twins. v0.11.0 also scales a very small or very large matrix in <code>Dsyevr</code>. <code>Dgemm</code> and <code>Sgemm</code> run on a packed, cache-blocked, multicore SIMD kernel; package <code>netlib</code> has the same routines as plain-Go ports of reference BLAS 3.12."
+  blurb = "The library. Real-type BLAS with the Fortran reference signatures, column-major: <code>Dgemm</code>/<code>Sgemm</code>, <code>Dgemv</code>/<code>Sgemv</code> and level 1, each returning an <code>error</code>; v0.2.0 added <code>HasSgemmKernel</code> and <code>DgemmStrided</code>/<code>SgemmStrided</code> (v0.2.1 scales C a contiguous run at a time in the strided GEMM), v0.3.0 the rest of level 3 (<code>Dtrsm</code>, <code>Dtrmm</code>, <code>Dsyrk</code>, <code>Dsyr2k</code>, <code>Dsymm</code> and the <code>s</code> twins). Package <code>lapack</code> added LU and Cholesky (v0.4.0), QR (v0.5.0) and the symmetric eigensolvers <code>Dsyev</code> (v0.6.0), <code>Dsyevd</code> (v0.7.0) and <code>Dsyevr</code> (v0.10.0), and the bidiagonal reduction <code>Dgebrd</code> (v0.11.0), with their <code>s</code> twins. v0.11.0 also scales a very small or very large matrix in <code>Dsyevr</code>. v0.11.1 removes the last fused multiply-adds from the netlib ports (in <code>larra</code>, <code>larrb</code> and <code>larrj</code>), so they stay the reference oracle on every architecture. v0.11.2 computes the logarithm and cosine used by <code>Dsyevr</code>/<code>Ssyevr</code> in portable Go: those two functions give the same bits on every architecture, under Rosetta too, with the bounds asserted against a 320-bit oracle. <code>Dgemm</code> and <code>Sgemm</code> run on a packed, cache-blocked, multicore SIMD kernel; package <code>netlib</code> has the same routines as plain-Go ports of reference BLAS 3.12."
 
 # No [params.brand]: there is no go-blas/brand repository and no logo yet, so
 # the page uses the kit's neutral defaults. The brand block is READ from a
@@ -71,7 +71,7 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
   what = "A packed, cache-blocked, multicore kernel: AVX2/FMA, NEON, VSX, LASX, RVV and the z vector facility, go-asmgen micro-kernels per architecture."
 [[params.families]]
   name = "LAPACK"
-  what = "`lapack` (v0.4.0 to v0.11.0): LU, Cholesky, QR, the bidiagonal reduction `gebrd` (v0.11.0) and the symmetric eigensolvers `syev`, `syevd` (divide and conquer, v0.7.0) and `syevr` (MRRR, with the reference's `stebz` + `stein` fallback when `stemr` fails, v0.10.0), `s` and `d`, each with a stated error bound; `geqrf` at n = 1024 runs at 14.35 Gflop/s against 2.20 for the netlib port. `syevd` and `syevr` have not been measured against NumPy yet; `gebrd` is slower than SciPy on one core, 1.5 to 5.3 times ([#42](https://github.com/go-blas/blas/issues/42)). [Design](https://github.com/go-blas/blas/blob/v0.11.0/docs/design.md)."
+  what = "`lapack` (v0.4.0 to v0.11.2): LU, Cholesky, QR, the bidiagonal reduction `gebrd` (v0.11.0) and the symmetric eigensolvers `syev`, `syevd` (divide and conquer, v0.7.0) and `syevr` (MRRR, with the reference's `stebz` + `stein` fallback when `stemr` fails, v0.10.0), `s` and `d`, each with a stated error bound; `geqrf` at n = 1024 runs at 14.35 Gflop/s against 2.20 for the netlib port. `syevd` and `syevr` have not been measured against NumPy yet; `gebrd` is slower than SciPy on one core, 1.5 to 5.3 times ([#42](https://github.com/go-blas/blas/issues/42)). [Design](https://github.com/go-blas/blas/blob/v0.11.2/docs/design.md)."
 [[params.families]]
   name = "Ozaki scheme II"
   what = "`ozaki` (v0.9.1): emulates a float64 GEMM with exact integer GEMMs; the host phases run on all cores (`Options.Workers`: 0 = GOMAXPROCS, 1 = serial), bit-identical to serial (v0.9.0). Fixed-width Garner reconstruction and an optional `BatchBackend` since v0.8.0. A float accumulator on an M4 Max GPU is exact when `K*max|a|*max|b| <= 2^24` ([go-macos/metal#24](https://github.com/go-macos/metal/issues/24)). [Design](https://github.com/go-blas/blas/blob/v0.9.1/docs/design.md)."
