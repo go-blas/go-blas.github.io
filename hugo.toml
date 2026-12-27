@@ -19,7 +19,7 @@ disableKinds = ['taxonomy', 'term', 'rss', 'sitemap', '404']
     path = "github.com/go-fleettools/landingkit"
 
 [params]
-  description = "go-blas is a pure-Go BLAS with the Fortran reference signatures, column-major: real (float32/float64) level 1, gemv and level 3 (gemm with a general-stride form, trsm, trmm, syrk, syr2k, symm), a SIMD GEMM on six architectures, an error bound stated per routine and checked against a 256-bit oracle, and a netlib-exact option. Argument errors are returned, never panics."
+  description = "go-blas is a pure-Go BLAS with the Fortran reference signatures, column-major: real (float32/float64) level 1, gemv and level 3 (gemm with a general-stride form, trsm, trmm, syrk, syr2k, symm), a SIMD GEMM on six architectures, LAPACK LU, Cholesky, QR and symmetric eigensolvers, an error bound stated per routine and checked against a 256-bit oracle, and a netlib-exact option. Argument errors are returned, never panics."
 
 # The hero's buttons: rendered by the kit's cta.html, in the kit's order.
 # There is no documentation site yet, so the source is the primary reading.
