@@ -96,7 +96,7 @@ err := blas.Dgemm(blas.NoTrans, blas.NoTrans, m, n, k, 1, a, lda, b, ldb, 0, c, 
   <section id="eco" style="padding-top:6px"><div class="wrap">
     <div class="band">
       <h2>The BLAS that Fortran callers expect, written in Go.</h2>
-      <p>Reference signatures, column-major, a SIMD GEMM on six architectures, and an error bound you can read in the tests. LU and Cholesky are released in v0.4.0, QR in v0.5.0, the symmetric eigensolver in v0.6.0, its divide and conquer and MRRR variants (<code>syevd</code>, <code>syevr</code>) in v0.7.0 and v0.10.0, the bidiagonal reduction <code>gebrd</code> in v0.11.0, the Ozaki scheme II reference in v0.7.0; complex types and the rest of LAPACK are next; speed against OpenBLAS is not measured yet.</p>
+      <p>Reference signatures, column-major, a SIMD GEMM on six architectures, and an error bound you can read in the tests. LU and Cholesky are released in v0.4.0, QR in v0.5.0, the symmetric eigensolver in v0.6.0, its divide and conquer and MRRR variants (<code>syevd</code>, <code>syevr</code>) in v0.7.0 and v0.10.0, the bidiagonal reduction <code>gebrd</code> in v0.11.0, the Ozaki scheme II reference in v0.7.0; complex types and the rest of LAPACK are next; the BLAS routines have not been timed against OpenBLAS yet, and <code>gebrd</code> is 1.5 to 5.3&times; slower than SciPy on OpenBLAS on one core (<a href="https://github.com/go-blas/blas/issues/42"><u>#42</u></a>).</p>
       <a class="btn btn-ghost" href="https://github.com/go-blas/blas">{{ partial "icons/github.html" . }}Read the source on GitHub →</a>
     </div>
   </div></section>
