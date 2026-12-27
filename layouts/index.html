@@ -18,7 +18,7 @@
   <div class="hero"><div class="wrap">
     <div>
       <h1 class="head">BLAS in Go, with the Fortran signatures.<br><span class="accent">Column-major, SIMD, an error bound.</span></h1>
-      <p class="sub"><b>go-blas</b> is the reference BLAS for Go: real (<code>float32</code>/<code>float64</code>) level 1, <code>gemv</code> and <code>gemm</code>, parameter for parameter as in Fortran, so that a Fortran ABI shim can call it exactly. <code>Dgemm</code> and <code>Sgemm</code> run on a SIMD kernel on six architectures, every routine states its error bound and checks it against a 256-bit oracle, and a bad argument is an <code>error</code>, never a panic.</p>
+      <p class="sub"><b>go-blas</b> is the reference BLAS for Go: real (<code>float32</code>/<code>float64</code>) level 1, <code>gemv</code> and <code>gemm</code>, parameter for parameter as in Fortran, so that a Fortran ABI shim can call it exactly. <code>Dgemm</code> and <code>Sgemm</code> run on a SIMD kernel on six architectures, every routine states its error bound and checks it against a 256-bit oracle (<code>syevr</code>: in float64, against <code>Dsyev</code>), and a bad argument is an <code>error</code>, never a panic.</p>
       {{ partial "cta.html" . }}
       <div class="trust"><span><b>{{ len .Site.Params.families }}</b> things it does, on one page</span><span><b>6</b> SIMD targets</span><span>argument errors returned, never panics</span></div>
     </div>
@@ -41,7 +41,7 @@ err := blas.Dgemm(blas.NoTrans, blas.NoTrans, m, n, k, 1, a, lda, b, ldb, 0, c, 
   <section id="features"><div class="wrap">
     <span class="eyebrow">Why go-blas</span>
     <h2>The BLAS Fortran code expects, <i>in Go</i>.</h2>
-    <p class="lead">Numerical code that is written against BLAS expects the reference's conventions: column-major storage, leading dimensions, increments, the scalar rules and quick returns. go-blas keeps them all, so a caller written for netlib gets the same call and the same semantics. What it adds is a contract stated as a number: each routine's error is bounded elementwise and the bound is asserted in the tests, not assumed.</p>
+    <p class="lead">Numerical code that is written against BLAS expects the reference's conventions: column-major storage, leading dimensions, increments, the scalar rules and quick returns. go-blas keeps them all, so a caller written for netlib gets the same call and the same semantics. What it adds is a contract stated as a number: each routine's error has a stated bound, elementwise or normwise, and the bound is asserted in the tests, not assumed.</p>
     <div class="grid" id="quality">
       <div class="card"><div class="ico">📐</div><h3>Reference signatures</h3><p>One routine per Fortran routine, with the <code>s</code>/<code>d</code> prefix convention (<code>Dgemm</code>, <code>Sgemv</code>, <code>Idamax</code>). <code>beta = 0</code> never reads C, and <code>alpha = 0</code> never reads A or B.</p></div>
       <div class="card"><div class="ico">🎯</div><h3>An error bound, not bit identity</h3><p>For <code>Dgemm</code>, elementwise, <code>|Ĉ − C| ≤ γ<sub>k+2</sub> (|α||op(A)||op(B)| + |β||C|)</code>, asserted against a <code>math/big</code> oracle of 256 bits. FMA, blocking and reordered sums are used inside it.</p></div>
